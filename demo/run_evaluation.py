@@ -1,16 +1,17 @@
 import json
 import os
-import uuid
 import sys
+import uuid
 from pathlib import Path
 
 # Add project root to path for imports
-sys.path.append(str(Path(__file__).parent.parent.parent))
+sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from app.services.impact.engine import impact_engine
-from app.services.simulator.model import simulator
 from app.services.impact.explain import explainability_engine
 from app.services.privacy.policy import privacy_policy
+from app.services.simulator.model import simulator
+
 
 def main():
     scenario_path = os.path.join(os.path.dirname(__file__), "scenarios", "01_congestion.json")
@@ -28,11 +29,7 @@ def main():
     print(json.dumps(telemetry, indent=2))
     
     # 2. Impact Calculated
-    impact_results = impact_engine.calculate_impact(
-        vehicle_count=telemetry["vehicle_count"],
-        avg_speed_kmh=telemetry.get("average_speed", 20.0),
-        signal_timing_seconds=scenario_data["current_signal"]["green_sec"]
-    )
+    impact_results = impact_engine.calculate_impact(telemetry)
     print("\n[2] 📊 Civic Impact Estimated")
     print(json.dumps(impact_results, indent=2))
     

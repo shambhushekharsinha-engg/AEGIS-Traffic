@@ -82,6 +82,38 @@ def render_sidebar():
             ],
             key="sb_mode_select",
         )
+        st.markdown("<br>", unsafe_allow_html=True)
+        scenario_map = {
+            "🟢 Normal Flowing Traffic": "normal",
+            "🟡 Congested Traffic Queues": "congested",
+            "🚨 Emergency Vehicle Incoming": "emergency",
+            "💥 Vehicle Collision Accident": "accident",
+            "🔒 Camera Feed Tampered": "tamper",
+        }
+        selected_scenario_key = scenario_map.get(st.session_state.active_scenario, "normal")
+
+        if st.button("⚡ EXECUTE SCENARIO SCAN", type="primary", use_container_width=True, key="sb_execute_scan_btn"):
+            with st.spinner("Synchronizing multimodal sensory streams..."):
+                from dashboard.services.cache import get_api_client
+                cli = get_api_client()
+                result = cli.execute_scan(
+                    scenario=selected_scenario_key,
+                    operational_mode=st.session_state.active_mode,
+                    location_name=st.session_state.get("location_name", "New Delhi"),
+                    lat=st.session_state.get("latitude", 28.63),
+                    lon=st.session_state.get("longitude", 77.21),
+                )
+                if result:
+                    st.session_state.active_data = result
+                    st.toast(f"✅ Scan complete — {selected_scenario_key.upper()}", icon="🚦")
+                    st.rerun()
+                else:
+                    st.error("Scan failed — please check server logs.")
+
+        if st.session_state.get("active_data") is not None:
+            if st.button("🔄 Reset Active Scan", use_container_width=True, key="sb_clear_scan_btn"):
+                st.session_state.active_data = None
+                st.rerun()
 
         st.markdown("<hr class='divider'>", unsafe_allow_html=True)
         st.markdown(

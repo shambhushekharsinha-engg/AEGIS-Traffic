@@ -1,3 +1,5 @@
+import os
+
 # app/pipeline/fusion_core.py
 
 
@@ -24,19 +26,13 @@ try:
         )
     except UnicodeEncodeError:
         pass
-    if pipeline is not None:
-        # Using the existing model for zero-shot text classification
+    # Eager loading gated by env variable to avoid crashing when offline
+    if pipeline is not None and os.environ.get("AEGIS_LOAD_NLP", "0") == "1":
         classifier = pipeline(
             "zero-shot-classification", model="typeform/distilbert-base-uncased-mnli"
         )
         TRANSFORMER_ONLINE = True
     else:
-        try:
-            print(
-                "[fusion_core] Zero-shot classifier offline (transformers not installed). Activating Circuit Breaker Backup."
-            )
-        except UnicodeEncodeError:
-            pass
         classifier = None
         TRANSFORMER_ONLINE = False
 except Exception as e:

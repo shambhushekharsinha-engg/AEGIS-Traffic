@@ -5,6 +5,7 @@ AEGIS-Traffic — Reports & Exports Page Module
 import pandas as pd
 import streamlit as st
 
+from app.core.pdf_generator import CitationPDFGenerator
 from dashboard.components.widgets import sec_div
 
 
@@ -39,7 +40,32 @@ def render_reports_page(client):
         if st.button(
             "📥 GENERATE PDF REPORT", use_container_width=True, key="btn_generate_pdf"
         ):
-            st.success(f"✅ Generated {report_type} successfully! Ready for download.")
+            pdf_gen = CitationPDFGenerator()
+            report_payload = {
+                "type": report_type,
+                "id": "MUNI-REP-2026-001",
+                "plate": "MUNICIPAL-SENSOR-GRID",
+                "vehicle_type": "All Classes",
+                "country_name": st.session_state.get("country_name", "India"),
+                "country_flag": st.session_state.get("country_flag", "🇮🇳"),
+                "currency_symbol": st.session_state.get("currency_symbol", "₹"),
+                "fine_amount": 0,
+                "location_name": st.session_state.get("location_name", "Connaught Place, New Delhi"),
+                "latitude": st.session_state.get("latitude", 28.63),
+                "longitude": st.session_state.get("longitude", 77.21),
+                "speed_kmh": 50,
+                "speed_limit_kmh": 50,
+                "severity": "NOMINAL",
+            }
+            doc_html = pdf_gen.generate_html_citation(report_payload)
+            st.success(f"✅ Generated {report_type} successfully!")
+            st.download_button(
+                label="📄 DOWNLOAD OFFICIAL MUNICIPAL REPORT",
+                data=doc_html.encode("utf-8"),
+                file_name="municipal_operational_report.html",
+                mime="text/html",
+                use_container_width=True,
+            )
 
     with col2:
         st.markdown(

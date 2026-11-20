@@ -29,9 +29,9 @@ fusion_core_instance = None
 def get_engines():
     global vision_engine_instance, audio_engine_instance, fusion_core_instance
     if fusion_core_instance is None:
-        from app.pipeline.audio_engine import AudioEngine
+        from app.core.audio_module import AudioAnalyzer as AudioEngine
+        from app.core.vision_module import FolderStreamAnalyzer as VisionEngine
         from app.pipeline.fusion_core import MultimodalFusionCore
-        from app.pipeline.vision_engine import VisionEngine
 
         vision_engine_instance = VisionEngine()
         audio_engine_instance = AudioEngine()
@@ -45,14 +45,14 @@ def analyze_traffic_task(self, payload: dict, user_context: dict):
     Decoupled YOLO/PyTorch inference task.
     """
     try:
-        from app.core.violation_module import ViolationDetector
-        from app.db import crud
-        from app.db.database import SessionLocal
-        from app.pipeline.geo_context import (
+        from app.core.geo_currency import (
             detect_country,
             get_country_config,
             get_plate_pool,
         )
+        from app.core.violation_module import ViolationDetector
+        from app.db import crud
+        from app.db.database import SessionLocal
 
         scenario = payload.get("scenario", "normal").lower()
         model_tier = payload.get("model_tier")

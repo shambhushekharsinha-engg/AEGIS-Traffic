@@ -204,3 +204,52 @@ class AegisClient:
         except requests.RequestException as e:
             logger.error(f"Failed to fetch ANPR records: {e}")
             return {}
+
+
+    def get(self, endpoint: str, token: Optional[str] = None) -> Any:
+        url = self.base_url + "/" + endpoint.lstrip("/")
+        try:
+            return self.session.get(url, headers=self._get_headers(token), timeout=self.timeout)
+        except requests.RequestException as e:
+            logger.error(f"GET request to {endpoint} failed: {e}")
+            raise AegisAPIError(f"GET request failed: {e}", detail=str(e))
+
+
+    def get_impact_ledger(self, token: Optional[str] = None) -> Dict[str, Any]:
+        try:
+            url = self.base_url + "/api/v1/oversight/ledger"
+            res = self.session.get(url, headers=self._get_headers(token), timeout=self.timeout)
+            if res.status_code == 200:
+                return res.json()
+        except Exception:
+            pass
+
+        try:
+            from app.db.database import SessionLocal
+            from app.services.impact.ledger import ImpactLedgerService
+            db = SessionLocal()
+            try:
+                return ImpactLedgerService.calculate_ledger(db)
+            finally:
+                db.close()
+        except Exception as e:
+            logger.error(f"Local ledger calculation failed: {e}")
+            return {}
+
+
+    def execute_scan(self, scenario: str, operational_mode: str = "AI Automated Fusion", location_name: str = "New Delhi", lat: float = 28.63, lon: float = 77.21, token: Optional[str] = None) -> Dict[str, Any]:
+        try:
+            from app.worker import analyze_traffic_task
+            payload = {
+                "scenario": scenario,
+                "operational_mode": operational_mode,
+                "location_name": location_name,
+                "latitude": lat,
+                "longitude": lon,
+                "model_tier": "yolo"
+            }
+            user_context = {"username": "Operator", "user_id": 1}
+            return analyze_traffic_task.run(payload, user_context)
+        except Exception as e:
+            logger.error(f"Failed to execute scan: {e}")
+            return {}
