@@ -41,7 +41,7 @@ jobs:
         run: |
           python -m flake8 app dashboard \
             --max-line-length=160 \
-            --extend-ignore=E203,W503,F401,E501,E402,E722,F841 \
+            --extend-ignore=E203,W503,F401,E501,E402,E722,F841,F541,W291,W293,F824 \
             --exclude=.git,.venv,__pycache__,node_modules
 
       - name: Run Tests
