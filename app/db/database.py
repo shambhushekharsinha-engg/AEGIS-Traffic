@@ -2,6 +2,7 @@
 AEGIS-Traffic — Database Engine & Session Factory
 Supports SQLite (dev/serverless fallback) and PostgreSQL (prod) via DATABASE_URL.
 """
+
 import os
 from typing import Generator
 
@@ -49,12 +50,16 @@ engine = create_engine(
     effective_database_url,
     connect_args=_connect_args,
     echo=settings.db_echo,
-    **({"pool_size": settings.db_pool_size, "max_overflow": settings.db_max_overflow}
-       if not effective_database_url.startswith("sqlite") else {})
+    **(
+        {"pool_size": settings.db_pool_size, "max_overflow": settings.db_max_overflow}
+        if not effective_database_url.startswith("sqlite")
+        else {}
+    ),
 )
 
 # Enable WAL mode for SQLite (better concurrent read performance)
 if effective_database_url.startswith("sqlite"):
+
     @event.listens_for(engine, "connect")
     def set_sqlite_pragma(dbapi_connection, connection_record):
         try:
@@ -64,6 +69,7 @@ if effective_database_url.startswith("sqlite"):
             cursor.close()
         except Exception:
             pass
+
 
 # ── Session Factory ───────────────────────────────────────────────────────────
 SessionLocal = sessionmaker(

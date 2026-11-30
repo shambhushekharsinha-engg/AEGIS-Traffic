@@ -43,7 +43,9 @@ def _generate_ledger_pdf_csv(ledger: dict) -> bytes:
 def render_impact_ledger(client):
     st.markdown("### 🌍 Civic Impact Ledger")
     try:
-        ledger_data = client.get_impact_ledger() if hasattr(client, "get_impact_ledger") else {}
+        ledger_data = (
+            client.get_impact_ledger() if hasattr(client, "get_impact_ledger") else {}
+        )
         ledger = ledger_data.get("evidence_classification", {})
         if ledger:
 

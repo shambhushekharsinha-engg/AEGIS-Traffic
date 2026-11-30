@@ -90,11 +90,19 @@ def render_sidebar():
             "💥 Vehicle Collision Accident": "accident",
             "🔒 Camera Feed Tampered": "tamper",
         }
-        selected_scenario_key = scenario_map.get(st.session_state.active_scenario, "normal")
+        selected_scenario_key = scenario_map.get(
+            st.session_state.active_scenario, "normal"
+        )
 
-        if st.button("⚡ EXECUTE SCENARIO SCAN", type="primary", use_container_width=True, key="sb_execute_scan_btn"):
+        if st.button(
+            "⚡ EXECUTE SCENARIO SCAN",
+            type="primary",
+            use_container_width=True,
+            key="sb_execute_scan_btn",
+        ):
             with st.spinner("Synchronizing multimodal sensory streams..."):
                 from dashboard.services.cache import get_api_client
+
                 cli = get_api_client()
                 result = cli.execute_scan(
                     scenario=selected_scenario_key,
@@ -105,13 +113,19 @@ def render_sidebar():
                 )
                 if result:
                     st.session_state.active_data = result
-                    st.toast(f"✅ Scan complete — {selected_scenario_key.upper()}", icon="🚦")
+                    st.toast(
+                        f"✅ Scan complete — {selected_scenario_key.upper()}", icon="🚦"
+                    )
                     st.rerun()
                 else:
                     st.error("Scan failed — please check server logs.")
 
         if st.session_state.get("active_data") is not None:
-            if st.button("🔄 Reset Active Scan", use_container_width=True, key="sb_clear_scan_btn"):
+            if st.button(
+                "🔄 Reset Active Scan",
+                use_container_width=True,
+                key="sb_clear_scan_btn",
+            ):
                 st.session_state.active_data = None
                 st.rerun()
 

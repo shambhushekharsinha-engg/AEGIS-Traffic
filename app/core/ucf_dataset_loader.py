@@ -50,38 +50,38 @@ NORMAL_LABELS = {"NormalVideos", "Normal_Videos"}
 
 # Severity mapping for each crime category
 CRIME_SEVERITY = {
-    "Abuse":         "HIGH",
-    "Arrest":        "MEDIUM",
-    "Arson":         "CRITICAL",
-    "Assault":       "HIGH",
-    "Burglary":      "HIGH",
-    "Explosion":     "CRITICAL",
-    "Fighting":      "HIGH",
-    "NormalVideos":  "NONE",
+    "Abuse": "HIGH",
+    "Arrest": "MEDIUM",
+    "Arson": "CRITICAL",
+    "Assault": "HIGH",
+    "Burglary": "HIGH",
+    "Explosion": "CRITICAL",
+    "Fighting": "HIGH",
+    "NormalVideos": "NONE",
     "RoadAccidents": "CRITICAL",
-    "Robbery":       "HIGH",
-    "Shooting":      "CRITICAL",
-    "Shoplifting":   "LOW",
-    "Stealing":      "MEDIUM",
-    "Vandalism":     "MEDIUM",
+    "Robbery": "HIGH",
+    "Shooting": "CRITICAL",
+    "Shoplifting": "LOW",
+    "Stealing": "MEDIUM",
+    "Vandalism": "MEDIUM",
 }
 
 # Map categories to AEGIS scenario strings
 CRIME_TO_SCENARIO = {
-    "Abuse":         "accident",
-    "Arrest":        "normal",
-    "Arson":         "emergency",
-    "Assault":       "accident",
-    "Burglary":      "accident",
-    "Explosion":     "emergency",
-    "Fighting":      "accident",
-    "NormalVideos":  "normal",
+    "Abuse": "accident",
+    "Arrest": "normal",
+    "Arson": "emergency",
+    "Assault": "accident",
+    "Burglary": "accident",
+    "Explosion": "emergency",
+    "Fighting": "accident",
+    "NormalVideos": "normal",
     "RoadAccidents": "accident",
-    "Robbery":       "accident",
-    "Shooting":      "emergency",
-    "Shoplifting":   "normal",
-    "Stealing":      "normal",
-    "Vandalism":     "congested",
+    "Robbery": "accident",
+    "Shooting": "emergency",
+    "Shoplifting": "normal",
+    "Stealing": "normal",
+    "Vandalism": "congested",
 }
 
 
@@ -118,20 +118,20 @@ class UCFDatasetLoader:
 
         return {
             "dataset_base": str(self.base_path),
-            "base_exists":  self.base_path.exists(),
+            "base_exists": self.base_path.exists(),
             "train": {
-                "root":        str(self.train_root),
-                "exists":      self.train_root.exists(),
-                "categories":  len(train_stats),
+                "root": str(self.train_root),
+                "exists": self.train_root.exists(),
+                "categories": len(train_stats),
                 "total_frames": total_train_frames,
-                "breakdown":   train_stats,
+                "breakdown": train_stats,
             },
             "test": {
-                "root":        str(self.test_root),
-                "exists":      self.test_root.exists(),
-                "categories":  len(test_stats),
+                "root": str(self.test_root),
+                "exists": self.test_root.exists(),
+                "categories": len(test_stats),
                 "total_frames": total_test_frames,
-                "breakdown":   test_stats,
+                "breakdown": test_stats,
             },
             "all_known_categories": all_categories,
             "extraction_complete": (len(all_categories) == 14),
@@ -176,13 +176,15 @@ class UCFDatasetLoader:
                                   Prevents class imbalance in binary mode.
         """
         train_paths, train_labels = self.load_train_data(max_train_per_class)
-        test_paths,  test_labels = self.load_test_data(max_test_per_class)
+        test_paths, test_labels = self.load_test_data(max_test_per_class)
 
         # Optional: balance Anomalous ↔ Normal for binary training
         if balanced_binary:
             rng = random.Random(self.seed)
             normal_idx = [i for i, l in enumerate(train_labels) if l in NORMAL_LABELS]
-            anomaly_idx = [i for i, l in enumerate(train_labels) if l not in NORMAL_LABELS]
+            anomaly_idx = [
+                i for i, l in enumerate(train_labels) if l not in NORMAL_LABELS
+            ]
             target_n = len(normal_idx)  # match Normal count
             if len(anomaly_idx) > target_n:
                 anomaly_idx = rng.sample(anomaly_idx, target_n)
@@ -193,14 +195,14 @@ class UCFDatasetLoader:
         all_classes = sorted(set(train_labels) | set(test_labels))
 
         return {
-            "train_paths":  train_paths,
+            "train_paths": train_paths,
             "train_labels": train_labels,
-            "test_paths":   test_paths,
-            "test_labels":  test_labels,
-            "classes":      all_classes,
-            "n_classes":    len(all_classes),
-            "n_train":      len(train_paths),
-            "n_test":       len(test_paths),
+            "test_paths": test_paths,
+            "test_labels": test_labels,
+            "classes": all_classes,
+            "n_classes": len(all_classes),
+            "n_train": len(train_paths),
+            "n_test": len(test_paths),
         }
 
     def get_available_classes(self) -> list[str]:
@@ -234,10 +236,10 @@ class UCFDatasetLoader:
                 continue
             png_files = list(category_dir.glob("*.png"))
             stats[category_dir.name] = {
-                "path":        str(category_dir),
+                "path": str(category_dir),
                 "frame_count": len(png_files),
-                "is_anomaly":  self.is_anomaly(category_dir.name),
-                "severity":    self.get_crime_severity(category_dir.name),
+                "is_anomaly": self.is_anomaly(category_dir.name),
+                "severity": self.get_crime_severity(category_dir.name),
                 "aegis_scenario": self.get_scenario_for_label(category_dir.name),
             }
         return stats
@@ -247,7 +249,7 @@ class UCFDatasetLoader:
     ) -> tuple[list[str], list[str]]:
         """Core loader: returns (paths, labels) with sampling."""
         rng = random.Random(self.seed)
-        all_paths:  list[str] = []
+        all_paths: list[str] = []
         all_labels: list[str] = []
 
         if not split_root.exists():

@@ -28,13 +28,25 @@ class DatasetExplorerService:
                         {"name": "motorcycle", "count": 24200, "color": "#a855f7"},
                         {"name": "truck", "count": 14100, "color": "#f59e0b"},
                         {"name": "bus", "count": 8200, "color": "#10b981"},
-                        {"name": "autorickshaw", "count": 3500, "color": "#ef4444"}
+                        {"name": "autorickshaw", "count": 3500, "color": "#ef4444"},
                     ],
                     "sample_videos": [
-                        {"title": "Connaught Place Roundabout Peak", "duration": "03:45", "fps": 30},
-                        {"title": "Cyber City Expressway Corridor", "duration": "05:12", "fps": 30},
-                        {"title": "Noida Toll Plaza Gate 4", "duration": "02:30", "fps": 25}
-                    ]
+                        {
+                            "title": "Connaught Place Roundabout Peak",
+                            "duration": "03:45",
+                            "fps": 30,
+                        },
+                        {
+                            "title": "Cyber City Expressway Corridor",
+                            "duration": "05:12",
+                            "fps": 30,
+                        },
+                        {
+                            "title": "Noida Toll Plaza Gate 4",
+                            "duration": "02:30",
+                            "fps": 25,
+                        },
+                    ],
                 },
                 {
                     "id": "ucf-crime-anomaly",
@@ -50,13 +62,21 @@ class DatasetExplorerService:
                         {"name": "Arrest", "count": 950, "color": "#f59e0b"},
                         {"name": "Arson", "count": 800, "color": "#a855f7"},
                         {"name": "Assault", "count": 1400, "color": "#3b82f6"},
-                        {"name": "Road Accident", "count": 2800, "color": "#00f0ff"}
+                        {"name": "Road Accident", "count": 2800, "color": "#00f0ff"},
                     ],
                     "sample_videos": [
-                        {"title": "Road Accident Scene 012", "duration": "01:15", "fps": 30},
-                        {"title": "Vehicle Collision Night 004", "duration": "00:45", "fps": 30}
-                    ]
-                }
+                        {
+                            "title": "Road Accident Scene 012",
+                            "duration": "01:15",
+                            "fps": 30,
+                        },
+                        {
+                            "title": "Vehicle Collision Night 004",
+                            "duration": "00:45",
+                            "fps": 30,
+                        },
+                    ],
+                },
             ]
         }
 

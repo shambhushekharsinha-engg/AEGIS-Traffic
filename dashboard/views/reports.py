@@ -50,7 +50,9 @@ def render_reports_page(client):
                 "country_flag": st.session_state.get("country_flag", "🇮🇳"),
                 "currency_symbol": st.session_state.get("currency_symbol", "₹"),
                 "fine_amount": 0,
-                "location_name": st.session_state.get("location_name", "Connaught Place, New Delhi"),
+                "location_name": st.session_state.get(
+                    "location_name", "Connaught Place, New Delhi"
+                ),
                 "latitude": st.session_state.get("latitude", 28.63),
                 "longitude": st.session_state.get("longitude", 77.21),
                 "speed_kmh": 50,
