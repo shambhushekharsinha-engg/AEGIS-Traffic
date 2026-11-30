@@ -16,7 +16,7 @@ from fastapi import (
     WebSocketDisconnect,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 from slowapi.errors import RateLimitExceeded
 from sqlalchemy.orm import Session
@@ -140,9 +140,9 @@ def redirect_api_openapi():
 
 
 # ── Health & Readiness ────────────────────────────────────────────────────────
-@app.get("/health", tags=["System"])
-def health_check():
-    """Liveness probe to check if the API process is alive."""
+@app.get("/healthz", tags=["System"])
+def health_check_simple():
+    """Simple liveness probe alias (see /health for full details)."""
     return {"status": "ok"}
 
 
