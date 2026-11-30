@@ -31,27 +31,25 @@ jobs:
       - name: Check Formatting with Black
         run: |
           python -m black --check app dashboard \
-            --extend-exclude="(\.git|\.venv|data|dataset)" 2>/dev/null \
-            || echo "Black formatting issues found (non-blocking)"
+            --extend-exclude="(\.git|\.venv|data|dataset)"
 
       - name: Check Import Sorting with isort
         run: |
-          python -m isort --profile black --check-only app dashboard 2>/dev/null \
-            || echo "isort issues found (non-blocking)"
+          python -m isort --profile black --check-only app dashboard
 
       - name: Lint with Flake8
         run: |
           python -m flake8 app dashboard \
             --max-line-length=160 \
             --extend-ignore=E203,W503,F401,E501,E402,E722,F841 \
-            --exclude=.git,.venv,__pycache__,node_modules || true
+            --exclude=.git,.venv,__pycache__,node_modules
 
       - name: Run Tests
         run: |
           if [ -d app/tests ] && [ -n "$(find app/tests -name 'test_*.py' 2>/dev/null)" ]; then
             python -m pytest app/tests/ --cov=app --cov-report=term-missing --tb=short
           else
-            echo "No test files found in app/tests/ — skipping pytest"
+            echo "No test files found in app/tests/ â€” skipping pytest"
           fi
 
   docker-build:
@@ -70,7 +68,7 @@ jobs:
           elif [ -f Dockerfile ]; then
             docker build -t aegis-backend:latest .
           else
-            echo "No Dockerfile found — skipping docker build"
+            echo "No Dockerfile found â€” skipping docker build"
           fi
 
       - name: Build Frontend Docker Image
@@ -78,5 +76,5 @@ jobs:
           if [ -f Dockerfile.frontend ]; then
             docker build -t aegis-frontend:latest -f Dockerfile.frontend .
           else
-            echo "No Dockerfile.frontend found — skipping"
+            echo "No Dockerfile.frontend found â€” skipping"
           fi
